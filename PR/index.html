@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<!--
+  =====================================================
+  FILE: index.html
+  PURPOSE: Page ka structure (skeleton) — HTML sirf
+           content aur layout batata hai. Style aur
+           behaviour alag files mein hain.
+  =====================================================
+-->
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <!-- Viewport meta tag — mobile pe page sahi size mein dikhe -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Heart — For You 💖</title>
+
+    <!-- 
+    GOOGLE FONTS — External CSS link
+    Yahan se 2 fonts load ho rahe hain:
+    1. Playfair Display — headings ke liye (serif font, elegant dikhta hai)
+    2. Lato — body text ke liye (clean, readable)
+    Ye CDN se load hote hain, isliye internet chahiye
+  -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+    <!-- Hamari CSS file link kar rahe hain — sab styling wahan hai -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ============================================
+    NAVIGATION BAR
+    Fixed rahega — scroll karne par bhi upar hi
+    rahega. Logo + nav links hain.
+  ============================================ -->
+    <nav>
+        <!-- Logo — click karo to hero section pe jaao (#hero = ID anchor) -->
+        <a href="#hero" class="nav-logo">💖 My Heart</a>
+
+        <!-- Navigation links — href mein # matlab same page ka section -->
+        <ul class="nav-links">
+            <li><a href="#reasons">Reasons</a></li>
+            <li><a href="#timeline">Our Story</a></li>
+            <li><a href="#letter">Letter</a></li>
+            <li><a href="#promises">Promises</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- ============================================
+    HERO SECTION — Page ka pehla aur main section
+    Full screen height, center mein content
+  ============================================ -->
+    <section id="hero">
+
+        <!-- 
+      FLOATING HEARTS BACKGROUND
+      aria-hidden="true" matlab screen readers
+      ko ye decorative hearts ignore karne chahiye
+      (accessibility ke liye important hai)
+    -->
+        <div class="hearts-bg" aria-hidden="true">
+            <!-- Har span ek floating heart hai — CSS se animate hoga -->
+            <span class="heart-float">💗</span>
+            <span class="heart-float">💕</span>
+            <span class="heart-float">🩷</span>
+            <span class="heart-float">💖</span>
+            <span class="heart-float">💓</span>
+            <span class="heart-float">💗</span>
+            <span class="heart-float">💕</span>
+            <span class="heart-float">🩷</span>
+            <span class="heart-float">💖</span>
+            <span class="heart-float">💓</span>
+        </div>
+
+        <!-- Small tag/badge upar — "A little something for you" -->
+        <div class="hero-tag">✨ A little something for you</div>
+
+        <!-- Main heading — clamp() se responsive font size -->
+        <h1 class="hero-title">
+            You are my<br/>
+            <!-- em tag = italic text (emphasis) -->
+            <em>favourite</em>
+            <!-- text-gradient class CSS mein define hai — colorful gradient text -->
+            <span class="text-gradient"> everything.</span>
+        </h1>
+
+        <!-- Short description paragraph -->
+        <p class="hero-para">
+            Every single day, you make my world brighter, louder, and more beautiful than I ever thought possible. This page is a tiny piece of how I feel.
+        </p>
+
+        <!-- 2 buttons — ek primary (solid), ek outline (border only) -->
+        <div class="btn-group">
+            <a href="#reasons" class="btn btn-primary">Why I Love You 💗</a>
+            <a href="#letter" class="btn btn-outline">Read Your Letter</a>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+    REASONS SECTION — Grid layout mein 6 cards
+    "Reasons I Love You"
+  ============================================ -->
+    <section id="reasons">
+        <div class="container">
+            <!-- 
+        reveal class — JavaScript use karega scroll detect karne ke liye
+        Jab element screen pe aayega, 'visible' class add hogi = fade-in animation
+      -->
+            <h2 class="section-title text-gradient reveal">Reasons I Love You</h2>
+            <p class="section-sub reveal">Just a few of a million…</p>
+
+            <!-- CSS Grid container — auto columns ke saath responsive -->
+            <div class="reasons-grid">
+
+                <!-- Card 1: Your Laugh -->
+                <div class="reason-card reveal">
+                    <span class="reason-icon">😂</span>
+                    <h3>Your Laugh</h3>
+                    <p>The way you laugh is my favourite sound in the entire universe. It fills every room instantly.</p>
+                </div>
+
+                <!-- Card 2: Your Mind -->
+                <div class="reason-card reveal">
+                    <span class="reason-icon">🧠</span>
+                    <h3>Your Mind</h3>
+                    <p>You think in ways I never expect. Every conversation leaves me smarter and happier.</p>
+                </div>
+
+                <!-- Card 3: Your Kindness -->
+                <div class="reason-card reveal">
+                    <span class="reason-icon">🤗</span>
+                    <h3>Your Kindness</h3>
+                    <p>You have the biggest heart I've ever seen. You care without asking anything back.</p>
+                </div>
+
+                <!-- Card 4: Your Strength -->
+                <div class="reason-card reveal">
+                    <span class="reason-icon">⭐</span>
+                    <h3>Your Strength</h3>
+                    <p>You face every challenge with grace. You don't know how incredibly strong you are.</p>
+                </div>
+
+                <!-- Card 5: Your Soul -->
+                <div class="reason-card reveal">
+                    <span class="reason-icon">🌙</span>
+                    <h3>Your Soul</h3>
+                    <p>There's a quiet magic in you — a warmth that reaches everyone lucky enough to know you.</p>
+                </div>
+
+                <!-- Card 6: Simply You -->
+                <div class="reason-card reveal">
+                    <span class="reason-icon">✨</span>
+                    <h3>Simply You</h3>
+                    <p>On your worst days, on your best days — every version of you is the person I choose.</p>
+                </div>
+
+            </div>
+            <!-- /reasons-grid -->
+        </div>
+        <!-- /container -->
+    </section>
+
+
+    <!-- ============================================
+    TIMELINE SECTION — "Our Story So Far"
+    Vertical timeline, alternating left-right cards
+  ============================================ -->
+    <section id="timeline">
+        <div class="container">
+            <h2 class="section-title text-gradient reveal">Our Story So Far</h2>
+            <p class="section-sub reveal">Every chapter better than the last</p>
+
+            <div class="timeline">
+
+                <!-- Timeline Item 1 — left side (odd items left jaate hain) -->
+                <div class="tl-item reveal">
+                    <div class="tl-card">
+                        <div class="tl-date">Day One</div>
+                        <h4>The First Hello</h4>
+                        <p>I didn't know that a simple conversation would change absolutely everything for me.</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 — right side (even items right jaate hain) -->
+                <div class="tl-item reveal">
+                    <div class="tl-card">
+                        <div class="tl-date">Early Days</div>
+                        <h4>Getting to Know You</h4>
+                        <p>Every message, every call — I was already falling and pretending I wasn't.</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 — left side -->
+                <div class="tl-item reveal">
+                    <div class="tl-card">
+                        <div class="tl-date">A Special Moment</div>
+                        <h4>I Knew It Was You</h4>
+                        <p>There was a moment I looked at you and just knew. My heart didn't need convincing.</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 4 — right side -->
+                <div class="tl-item reveal">
+                    <div class="tl-card">
+                        <div class="tl-date">Today & Always</div>
+                        <h4>Still Falling Every Day</h4>
+                        <p>Nothing has changed — except that I love you more today than yesterday.</p>
+                    </div>
+                </div>
+
+            </div>
+            <!-- /timeline -->
+        </div>
+        <!-- /container -->
+    </section>
+
+
+    <!-- ============================================
+    LOVE LETTER SECTION
+    Ek styled letter box with italic font
+  ============================================ -->
+    <section id="letter">
+        <div class="container">
+            <h2 class="section-title text-gradient reveal">A Letter For You</h2>
+            <p class="section-sub reveal">Written from the heart</p>
+
+            <!-- Letter wrapper — golden border aur background -->
+            <div class="letter-wrap reveal">
+                <!-- 
+          Letter text — br/ = line break, same paragraph mein
+          font-style: italic CSS se aata hai
+        -->
+                <p class="letter-text">
+                    My love,<br/><br/> I don't know how to put into words what you mean to me Pratibha ji — and I've tried a thousand times. You are the calm in my chaos, the smile I look forward to, the thought that makes everything feel possible.<br/><br/>                    You probably don't see what I see when I look at you. You don't see the way your eyes light up when you talk about something you love, or how your presence makes the whole room feel warmer. But I see it. Every single time.<br/><br/>                    I want you to know that loving you is the easiest, truest, most beautiful thing I have ever done. And I would choose you — in every version of every life — over and over again.
+                </p>
+                <!-- Signature — right-align, golden color -->
+                <p class="letter-sign">— Yours, always 💛</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+    PROMISES SECTION — Numbered list
+    CSS Counter se automatic numbering hoti hai
+  ============================================ -->
+    <section id="promises">
+        <div class="container">
+            <h2 class="section-title text-gradient reveal">My Promises to You</h2>
+            <p class="section-sub reveal">Not just words — commitments</p>
+
+            <!-- 
+        ul = unordered list, but CSS counter se
+        isko "01, 02, 03..." style numbered list
+        banaya gaya hai
+      -->
+            <ul class="promise-list reveal">
+                <li><span>I will always make you feel seen, heard, and valued — no matter what.</span></li>
+                <li><span>I will be your safe place when the world feels too heavy to carry alone.</span></li>
+                <li><span>I will celebrate every small win with you like it's the biggest thing in the world.</span></li>
+                <li><span>I will be honest with you, even when it's hard — because you deserve the truth.</span></li>
+                <li><span>I will remind you of your strength on the days you forget how powerful you are.</span></li>
+                <li><span>I will never stop choosing you, surprising you, and showing up for you.</span></li>
+            </ul>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+    GALLERY SECTION — CSS Grid mosaic layout
+    Emoji-based placeholder images
+  ============================================ -->
+    <section id="gallery">
+        <div class="container">
+            <h2 class="section-title text-gradient reveal">Moments I Treasure</h2>
+            <p class="section-sub reveal">Our memories — the best collection I have</p>
+
+            <!-- 
+        CSS Grid se complex mosaic layout bana hai
+        Kuch items zyada columns ya rows lete hain (span)
+      -->
+            <div class="gallery-grid reveal">
+
+                <!-- Item 1: grid-column span 2 (2 columns wide) -->
+                <div class="gallery-item">
+                    <div class="gallery-inner">🌅</div>
+                    <!-- Overlay: hover pe show hoga — caption text -->
+                    <div class="gallery-overlay"><span>"That evening we talked for hours…"</span></div>
+                </div>
+
+                <!-- Item 2: normal size -->
+                <div class="gallery-item">
+                    <div class="gallery-inner">🌸</div>
+                    <div class="gallery-overlay"><span>"You, in a garden, perfect."</span></div>
+                </div>
+
+                <!-- Item 3: normal size -->
+                <div class="gallery-item">
+                    <div class="gallery-inner">🎶</div>
+                    <div class="gallery-overlay"><span>"Our song playing in the background."</span></div>
+                </div>
+
+                <!-- Item 4: grid-row span 2 (2 rows tall) -->
+                <div class="gallery-item">
+                    <div class="gallery-inner">🌙</div>
+                    <div class="gallery-overlay"><span>"Late nights, just us."</span></div>
+                </div>
+
+                <!-- Item 5: normal size -->
+                <div class="gallery-item">
+                    <div class="gallery-inner">☕</div>
+                    <div class="gallery-overlay"><span>"Quiet mornings I want more of."</span></div>
+                </div>
+
+            </div>
+            <!-- /gallery-grid -->
+        </div>
+        <!-- /container -->
+    </section>
+
+
+    <!-- ============================================
+    HEARTBEAT SECTION — Big pulsing heart
+    CSS animation se pulse effect aata hai
+  ============================================ -->
+    <section id="heartbeat">
+        <div class="container">
+            <!-- 
+        aria-hidden — screen readers ke liye
+        ye decorative element hai, text se
+        meaning already convey ho raha hai
+      -->
+            <div class="big-heart" aria-hidden="true">❤️</div>
+            <p class="heartbeat-text">
+                My heart beats <strong>differently</strong> because of you.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+    FOOTER — Page ka bottom
+    Simple centered text
+  ============================================ -->
+    <footer>
+        <p>Made with <span class="footer-heart">❤️</span> just for you — because you deserve beautiful things.</p>
+        <!-- Inline style — small exception, sirf ek line ke liye -->
+        <p style="margin-top:0.5rem; font-size:0.8rem; opacity:0.4;">Made with love by your future husband Anubhav Thakur just for his Cutie pie</p>
+    </footer>
+
+
+    <!-- 
+    JavaScript file — BODY ke end mein load karo
+    Reason: Pehle HTML load ho jaaye, phir JS kaam kare
+    Agar head mein rakhein to HTML se pehle JS load
+    hoga aur elements milenge nahi
+  -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

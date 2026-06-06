@@ -1,0 +1,1316 @@
+/*
+  =====================================================
+  FILE: style.css
+  PURPOSE: Page ki poori visual styling yahan hai.
+           HTML structure ko sundar banata hai CSS.
+  
+  TABLE OF CONTENTS (contents ki list):
+  1.  CSS Custom Properties (Variables)
+  2.  CSS Reset + Box Model
+  3.  Base / Global Styles
+  4.  Custom Scrollbar
+  5.  Utility Classes
+  6.  Navigation Bar
+  7.  Hero Section
+  8.  Buttons
+  9.  Floating Hearts (Background Animation)
+  10. Scroll Reveal (.reveal class)
+  11. Reasons Section (Grid Cards)
+  12. Timeline Section
+  13. Love Letter Section
+  14. Promises Section (CSS Counter)
+  15. Gallery Section (Advanced Grid)
+  16. Heartbeat Section
+  17. Footer
+  18. Keyframe Animations
+  19. Media Queries (Responsive Design)
+  =====================================================
+*/
+
+
+/* ====================================================
+  1. CSS CUSTOM PROPERTIES (Variables)
+  
+  :root = poore document ka root element (html tag)
+  Variables ek baar define karo, baar baar use karo.
+  Fayda: Ek jagah change karo, sab jagah change ho jaayega.
+  Syntax: --variable-name: value;
+  Use karne ka tarika: var(--variable-name)
+==================================================== */
+
+:root {
+    /* --- Colors (Rang) --- */
+    --clr-bg: #0d0514;
+    /* Main background — dark purple-black */
+    --clr-bg2: #130a1e;
+    /* Slightly lighter background */
+    --clr-pink: #ff6b9d;
+    /* Primary accent color (pink) */
+    --clr-rose: #ff4081;
+    /* Deeper pink / rose */
+    --clr-lavender: #c084fc;
+    /* Light purple */
+    --clr-gold: #ffd700;
+    /* Gold / yellow */
+    --clr-white: #fff8f8;
+    /* Off-white text */
+    --clr-muted: rgba(255, 255, 255, 0.55);
+    /* Translucent white — secondary text */
+    /* --- Fonts (Typography) --- */
+    --font-display: 'Playfair Display', serif;
+    /* Headings ke liye */
+    --font-body: 'Lato', sans-serif;
+    /* Body text ke liye */
+    /* --- Transition Speed --- */
+    --transition: 0.4s ease;
+    /* Animation speed — hover effects mein use hoga */
+    /* --- Border Radius (Rounded corners) --- */
+    --radius-sm: 8px;
+    /* Thoda sa rounded */
+    --radius-md: 18px;
+    /* Zyada rounded */
+    --radius-full: 9999px;
+    /* Puri tarah round (pill/circle shape) */
+}
+
+
+/* ====================================================
+  2. CSS RESET + BOX MODEL
+  
+  Browser apne default styles laata hai jo
+  design bigaad dete hain. Reset se sab zero se start.
+  
+  box-sizing: border-box — iska matlab:
+  Width/height mein padding aur border bhi count hoga.
+  Default (content-box) mein nahi hota, jo confusing hai.
+==================================================== */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    /* Sab margins zero */
+    padding: 0;
+    /* Sab padding zero */
+    box-sizing: border-box;
+    /* Better box model */
+}
+
+
+/* ====================================================
+  3. BASE / GLOBAL STYLES
+  
+  Poore page pe apply hone wale styles.
+  html aur body — do alag elements hain!
+  html = poora document
+  body = visible content area
+==================================================== */
+
+html {
+    scroll-behavior: smooth;
+    /* Anchor links (#section) click karo — smooth scroll hoga */
+    font-size: 16px;
+    /* Base font size — 1rem = 16px ab se */
+}
+
+body {
+    font-family: var(--font-body);
+    /* Variable se font set kar rahe hain */
+    background-color: var(--clr-bg);
+    /* Dark background */
+    color: var(--clr-white);
+    /* Default text color */
+    overflow-x: hidden;
+    /* Horizontal scrollbar nahi chahiye */
+    line-height: 1.7;
+    /* Lines ke beech space — readability ke liye */
+}
+
+
+/* ====================================================
+  4. CUSTOM SCROLLBAR
+  
+  Browser ke default scrollbar ko style karna.
+  ::-webkit-scrollbar = Chrome, Edge, Safari pe kaam karta hai.
+  Firefox ke liye alag properties hain (yahan use nahi ki).
+==================================================== */
+
+::-webkit-scrollbar {
+    width: 6px;
+    /* Scrollbar ki width — patla rakha hai */
+}
+
+::-webkit-scrollbar-track {
+    background: var(--clr-bg);
+    /* Scrollbar ke peeche ka track */
+}
+
+::-webkit-scrollbar-thumb {
+    /* 
+    Thumb = jo part drag hota hai.
+    Linear-gradient = 2 colors ka smooth blend.
+    Upar se pink, neeche lavender.
+  */
+    background: linear-gradient(var(--clr-pink), var(--clr-lavender));
+    border-radius: var(--radius-full);
+    /* Round ends */
+}
+
+
+/* ====================================================
+  5. UTILITY CLASSES
+  
+  Reusable helper classes — multiple jagah use hongi.
+  Class banao ek baar, HTML mein jahan chahiye lagao.
+==================================================== */
+
+
+/* .container — max width set karta hai aur center karta hai */
+
+.container {
+    max-width: 960px;
+    /* Page content isse zyada wide nahi hoga */
+    margin: 0 auto;
+    /* Left-right auto margin = center alignment */
+    padding: 0 1.5rem;
+    /* Left-right padding — mobile pe edges se door */
+}
+
+
+/* .text-gradient — Colorful gradient text effect */
+
+.text-gradient {
+    /*
+    Gradient pehle background pe banate hain,
+    phir text pe clip karte hain.
+    -webkit-background-clip: text = gradient sirf text ke andar dikhega
+    -webkit-text-fill-color: transparent = original text color hatao
+  */
+    background: linear-gradient(135deg, var(--clr-pink), var(--clr-gold), var(--clr-lavender));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+
+/* .section-title — Har section ka main heading */
+
+.section-title {
+    font-family: var(--font-display);
+    /* Playfair Display font */
+    /*
+    clamp(minimum, preferred, maximum)
+    Screen size ke hisaab se font automatically adjust hoga.
+    Mobile pe 1.8rem, desktop pe 3rem tak.
+  */
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+
+/* .section-sub — Heading ke neeche wali subtitle */
+
+.section-sub {
+    text-align: center;
+    color: var(--clr-muted);
+    /* Translucent white */
+    font-size: 1rem;
+    margin-bottom: 3rem;
+    /* Neeche section content se door */
+}
+
+
+/* ====================================================
+  6. NAVIGATION BAR
+  
+  Fixed navigation — scroll karne par bhi upar rahega.
+  Backdrop-filter se frosted glass effect aata hai.
+==================================================== */
+
+nav {
+    position: fixed;
+    /* Page ke saath scroll nahi karta — fix rehta hai */
+    top: 0;
+    /* Bilkul upar */
+    left: 0;
+    right: 0;
+    /* Poori width */
+    z-index: 1000;
+    /* Sab elements ke upar (high z-index = upar aata hai) */
+    padding: 1rem 2rem;
+    display: flex;
+    /* Flexbox layout */
+    justify-content: space-between;
+    /* Logo left, links right */
+    align-items: center;
+    /* Vertically center */
+    /*
+    backdrop-filter: blur() = peeche ke content ko blur karta hai.
+    Glass-morphism effect ke liye use hota hai.
+    -webkit prefix = Safari ke liye zaroori hai
+  */
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: rgba(13, 5, 20, 0.65);
+    /* Semi-transparent dark background */
+    border-bottom: 1px solid rgba(255, 107, 157, 0.15);
+    /* Subtle pink bottom border */
+}
+
+
+/* Nav logo — link styled as text, no underline */
+
+.nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: var(--clr-pink);
+    text-decoration: none;
+    /* Default link underline hatao */
+    letter-spacing: 1px;
+}
+
+
+/* Nav links list */
+
+.nav-links {
+    list-style: none;
+    /* Default bullet points hatao */
+    display: flex;
+    /* Horizontal layout */
+    gap: 2rem;
+    /* Links ke beech space */
+}
+
+
+/* Individual nav link */
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--clr-muted);
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    /* Lowercase text bhi uppercase dikhega */
+    transition: color var(--transition);
+    /* Color change smoothly hoga */
+    position: relative;
+    /* ::after pseudo-element ke liye zaroori */
+}
+
+
+/*
+  PSEUDO-ELEMENT — ::after
+  Ye ek fake element hai jo CSS se create hota hai.
+  Yahan underline effect ke liye use kiya hai.
+  Normally width: 0 hota hai (invisible).
+  Hover pe width: 100% ho jaata hai — line slide-in karti hai.
+*/
+
+.nav-links a::after {
+    content: '';
+    /* Pseudo-element ke liye zaroori — khaali string */
+    position: absolute;
+    bottom: -4px;
+    /* Link text ke thoda neeche */
+    left: 0;
+    width: 0;
+    /* Default: koi underline nahi */
+    height: 2px;
+    background: var(--clr-pink);
+    border-radius: var(--radius-full);
+    transition: width var(--transition);
+    /* Width change smoothly hoga */
+}
+
+
+/* Hover states — jab mouse link pe aaye */
+
+.nav-links a:hover {
+    color: var(--clr-pink);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+    /* Underline poori width pe aa jaati hai */
+}
+
+
+/* ====================================================
+  7. HERO SECTION
+  
+  Page ka pehla aur sabse bada section.
+  Full viewport height, center-aligned content.
+==================================================== */
+
+#hero {
+    min-height: 100vh;
+    /* vh = viewport height. 100vh = poori screen height */
+    display: flex;
+    flex-direction: column;
+    /* Items vertically stack honge */
+    justify-content: center;
+    /* Vertically center */
+    align-items: center;
+    /* Horizontally center */
+    text-align: center;
+    padding: 6rem 1.5rem 3rem;
+    /* Top padding zyada = nav se door */
+    position: relative;
+    /* ::before ke liye zaroori */
+    overflow: hidden;
+    /* Floating hearts bahar na jaayein */
+}
+
+
+/*
+  HERO BACKGROUND GLOW
+  ::before pseudo-element se decorative glow banaya hai.
+  pointer-events: none = clicks pass-through hote hain (interact nahi karna)
+*/
+
+#hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    /* Shorthand for top:0, right:0, bottom:0, left:0 */
+    background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(255, 107, 157, 0.18) 0%, transparent 70%), radial-gradient(ellipse 50% 40% at 80% 80%, rgba(192, 132, 252, 0.12) 0%, transparent 60%);
+    pointer-events: none;
+    /* Click events ignore karega */
+}
+
+
+/* Small tag/badge — hero ke top pe */
+
+.hero-tag {
+    display: inline-block;
+    background: rgba(255, 107, 157, 0.15);
+    border: 1px solid rgba(255, 107, 157, 0.35);
+    color: var(--clr-pink);
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 0.4rem 1.2rem;
+    border-radius: var(--radius-full);
+    /* Pill shape */
+    margin-bottom: 1.5rem;
+    /* 
+    animation: name duration timing-function delay fill-mode;
+    both = animation start se hi apply hogi (delay mein bhi)
+  */
+    animation: fadeDown 0.8s ease both;
+}
+
+
+/* Main hero heading */
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
+    /* Responsive font size */
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 1s ease 0.2s both;
+    /* 0.2s delay — tag ke baad aayega */
+}
+
+.hero-title em {
+    font-style: italic;
+    color: var(--clr-gold);
+}
+
+
+/* Hero description paragraph */
+
+.hero-para {
+    max-width: 520px;
+    /* Wide nahi hoga zyada */
+    font-size: 1.05rem;
+    color: var(--clr-muted);
+    margin-bottom: 2.5rem;
+    animation: fadeUp 1s ease 0.4s both;
+    /* 0.4s delay */
+}
+
+
+/* Buttons container — flex row mein buttons */
+
+.btn-group {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    /* Mobile pe next line pe jaayenge */
+    justify-content: center;
+    animation: fadeUp 1s ease 0.6s both;
+    /* 0.6s delay */
+}
+
+
+/* ====================================================
+  8. BUTTONS
+  
+  .btn = base styles (sab buttons ke liye)
+  .btn-primary = solid filled button
+  .btn-outline = transparent + border button
+==================================================== */
+
+.btn {
+    display: inline-block;
+    padding: 0.85rem 2.2rem;
+    border-radius: var(--radius-full);
+    /* Pill shape */
+    font-size: 0.95rem;
+    font-family: var(--font-body);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    /* Mouse cursor hand banana */
+    text-decoration: none;
+    transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    border: none;
+}
+
+
+/* Primary Button — solid gradient fill */
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--clr-rose), var(--clr-pink));
+    color: #fff;
+    box-shadow: 0 6px 30px rgba(255, 64, 129, 0.4);
+    /* Pink glow shadow */
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px) scale(1.04);
+    /* Thoda upar aur bada ho */
+    box-shadow: 0 12px 40px rgba(255, 64, 129, 0.6);
+    /* Shadow zyada intense ho */
+}
+
+
+/* Outline Button — transparent + border only */
+
+.btn-outline {
+    background: transparent;
+    color: var(--clr-white);
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-outline:hover {
+    border-color: var(--clr-lavender);
+    color: var(--clr-lavender);
+    transform: translateY(-3px);
+}
+
+
+/* ====================================================
+  9. FLOATING HEARTS — Background Animation
+  
+  Hearts neeche se upar jaate hain — infinite loop.
+  :nth-child() se har heart ki position aur timing alag.
+==================================================== */
+
+.hearts-bg {
+    position: absolute;
+    /* Hero section ke andar absolute position */
+    inset: 0;
+    /* Poore hero ko cover kare */
+    pointer-events: none;
+    /* Click events pass-through */
+    overflow: hidden;
+    /* Hearts bahar na dikhe */
+}
+
+
+/* Single heart element */
+
+.heart-float {
+    position: absolute;
+    bottom: -50px;
+    /* Screen ke neeche se shuru hoga */
+    font-size: 1.4rem;
+    opacity: 0;
+    /* Default invisible */
+    animation: floatHeart 8s linear infinite;
+    /* 8 seconds, loop karta rahe */
+}
+
+
+/*
+  :nth-child(n) — list mein n-th element select karta hai.
+  Har heart ki position (left), timing (delay), aur size alag.
+  Isse ek random scattered look milta hai.
+*/
+
+.heart-float:nth-child(1) {
+    left: 8%;
+    animation-delay: 0s;
+    font-size: 1rem;
+}
+
+.heart-float:nth-child(2) {
+    left: 18%;
+    animation-delay: 1.5s;
+    font-size: 1.6rem;
+}
+
+.heart-float:nth-child(3) {
+    left: 30%;
+    animation-delay: 3s;
+    font-size: 1.2rem;
+}
+
+.heart-float:nth-child(4) {
+    left: 45%;
+    animation-delay: 0.7s;
+    font-size: 2rem;
+}
+
+.heart-float:nth-child(5) {
+    left: 58%;
+    animation-delay: 2.2s;
+    font-size: 1rem;
+}
+
+.heart-float:nth-child(6) {
+    left: 70%;
+    animation-delay: 4s;
+    font-size: 1.5rem;
+}
+
+.heart-float:nth-child(7) {
+    left: 82%;
+    animation-delay: 1.1s;
+    font-size: 1.3rem;
+}
+
+.heart-float:nth-child(8) {
+    left: 92%;
+    animation-delay: 3.5s;
+    font-size: 0.9rem;
+}
+
+.heart-float:nth-child(9) {
+    left: 25%;
+    animation-delay: 5s;
+    font-size: 1.8rem;
+}
+
+.heart-float:nth-child(10) {
+    left: 65%;
+    animation-delay: 2.8s;
+    font-size: 1.1rem;
+}
+
+
+/* Heart float animation keyframes */
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+        /* Start: invisible */
+    }
+    10% {
+        opacity: 0.7;
+    }
+    /* 10% pe visible ho */
+    90% {
+        opacity: 0.3;
+    }
+    /* 90% pe fade hone lage */
+    100% {
+        transform: translateY(-110vh) rotate(30deg);
+        /* Poori screen upar */
+        opacity: 0;
+        /* End: invisible */
+    }
+}
+
+
+/* ====================================================
+  10. SCROLL REVEAL
+  
+  .reveal class wale elements initially hidden hain.
+  JavaScript IntersectionObserver se 'visible' class
+  add hoti hai jab element screen pe aata hai.
+==================================================== */
+
+.reveal {
+    opacity: 0;
+    /* Initially invisible */
+    transform: translateY(40px);
+    /* Thoda neeche shift */
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    /* Smooth animation */
+}
+
+
+/* Jab JS 'visible' class add kare — fade-in + slide-up */
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+    /* Original position pe aao */
+}
+
+
+/* ====================================================
+  11. REASONS SECTION (Grid Cards)
+==================================================== */
+
+#reasons {
+    padding: 6rem 0;
+    /* Top-bottom padding */
+    position: relative;
+}
+
+
+/* 
+  CSS Grid — auto-fit + minmax = automatic responsive columns.
+  Agar space hai to zyada columns, kam space to kam columns.
+  Minimum column width 260px, maximum 1fr (equal share).
+*/
+
+.reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    /* Grid items ke beech space */
+}
+
+
+/* Individual reason card */
+
+.reason-card {
+    background: rgba(255, 255, 255, 0.04);
+    /* Very subtle white tint */
+    border: 1px solid rgba(255, 107, 157, 0.15);
+    border-radius: var(--radius-md);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    cursor: default;
+    /* No pointer cursor — ye clickable nahi hai */
+    position: relative;
+    /* ::before ke liye */
+    overflow: hidden;
+    /* Glow effect card ke bahar na jaaye */
+}
+
+
+/* 
+  Card ka radial glow effect (pseudo-element).
+  Default mein opacity: 0 (invisible).
+  Hover pe opacity: 1 ho jaata hai.
+*/
+
+.reason-card::before {
+    content: '';
+    position: absolute;
+    top: -60%;
+    left: -60%;
+    width: 220%;
+    height: 220%;
+    background: radial-gradient(circle, rgba(255, 107, 157, 0.08) 0%, transparent 65%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+
+/* Hover state — card upar aata hai, border bright hoti hai */
+
+.reason-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 107, 157, 0.5);
+    box-shadow: 0 20px 60px rgba(255, 107, 157, 0.15);
+}
+
+.reason-card:hover::before {
+    opacity: 1;
+    /* Glow dikhao */
+}
+
+.reason-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+    /* New line pe aaye */
+}
+
+.reason-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    margin-bottom: 0.6rem;
+    color: var(--clr-pink);
+}
+
+.reason-card p {
+    font-size: 0.92rem;
+    color: var(--clr-muted);
+    line-height: 1.7;
+}
+
+
+/* ====================================================
+  12. TIMELINE SECTION
+  
+  Vertical line beech mein, cards alternating left-right.
+  Odd items = left, Even items = right.
+==================================================== */
+
+#timeline {
+    padding: 6rem 0;
+    /* Subtle background gradient — purple tint middle mein */
+    background: linear-gradient(180deg, transparent, rgba(192, 132, 252, 0.05) 40%, transparent);
+}
+
+.timeline {
+    position: relative;
+    max-width: 680px;
+    margin: 0 auto;
+    /* Center karo */
+}
+
+
+/* 
+  Center vertical line — ::before pseudo-element.
+  Gradient line: upar se neeche fade hoti hai.
+*/
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    /* Bilkul beech mein */
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, transparent, var(--clr-pink), var(--clr-lavender), transparent);
+    transform: translateX(-50%);
+    /* Precisely center pe lao */
+}
+
+
+/* Timeline item — ek event/story point */
+
+.tl-item {
+    display: flex;
+    justify-content: flex-end;
+    /* Card ko left side pe push karo */
+    /* 
+    50% (center line) + 2.5rem (gap) = right padding
+    Isse card center line ke left mein aayega
+  */
+    padding-right: calc(50% + 2.5rem);
+    margin-bottom: 3rem;
+    position: relative;
+    /* Heart icon ke liye */
+}
+
+
+/* Even numbered items — right side pe */
+
+.tl-item:nth-child(even) {
+    justify-content: flex-start;
+    /* Card ko right side pe push karo */
+    padding-right: 0;
+    padding-left: calc(50% + 2.5rem);
+    /* Center se right mein */
+}
+
+
+/* Heart icon — center line pe */
+
+.tl-item::after {
+    content: '♥';
+    /* Unicode heart character */
+    position: absolute;
+    left: 50%;
+    top: 1.2rem;
+    transform: translateX(-50%);
+    /* Precisely center */
+    font-size: 1rem;
+    color: var(--clr-pink);
+    background: var(--clr-bg);
+    /* Line ke upar overlap kare */
+    padding: 2px 4px;
+    z-index: 2;
+    /* Line ke upar dikhe */
+}
+
+
+/* Card styling */
+
+.tl-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(192, 132, 252, 0.2);
+    border-radius: var(--radius-md);
+    padding: 1.4rem 1.6rem;
+    max-width: 260px;
+    /* Card zyada wide nahi hoga */
+}
+
+.tl-date {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--clr-lavender);
+    margin-bottom: 0.4rem;
+}
+
+.tl-card h4 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--clr-white);
+    margin-bottom: 0.4rem;
+}
+
+.tl-card p {
+    font-size: 0.88rem;
+    color: var(--clr-muted);
+}
+
+
+/* ====================================================
+  13. LOVE LETTER SECTION
+==================================================== */
+
+#letter {
+    padding: 6rem 0;
+}
+
+.letter-wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    /* Gold border */
+    border-radius: 24px;
+    padding: 3rem 3.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* Decorative large quote mark — background decoration */
+
+.letter-wrap::before {
+    content: '❝';
+    /* Unicode left double quote */
+    position: absolute;
+    top: 1rem;
+    left: 1.8rem;
+    font-size: 6rem;
+    color: rgba(255, 215, 0, 0.08);
+    /* Very faint gold */
+    font-family: var(--font-display);
+    line-height: 1;
+}
+
+
+/* Letter text — italic, readable line height */
+
+.letter-text {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    line-height: 2;
+    /* Double line spacing — letter jaisi feel */
+    color: rgba(255, 248, 248, 0.85);
+    font-style: italic;
+}
+
+
+/* Signature — right aligned, gold color */
+
+.letter-sign {
+    text-align: right;
+    margin-top: 2rem;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--clr-gold);
+}
+
+
+/* ====================================================
+  14. PROMISES SECTION — CSS Counter
+  
+  CSS Counter ek built-in counting feature hai.
+  Automatically numbers generate karta hai without JS.
+  
+  counter-reset: counter initialize karo (zero se)
+  counter-increment: har item pe counter badhaao
+  counter(): current value use karo content mein
+==================================================== */
+
+#promises {
+    padding: 6rem 0;
+    background: rgba(255, 107, 157, 0.03);
+}
+
+.promise-list {
+    list-style: none;
+    /* Default bullets hatao */
+    max-width: 700px;
+    margin: 0 auto;
+    counter-reset: promise-counter;
+    /* "promise-counter" naam ka counter start karo */
+}
+
+.promise-list li {
+    display: flex;
+    align-items: flex-start;
+    /* Number aur text top se align */
+    gap: 1.2rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    /* Subtle separator */
+    counter-increment: promise-counter;
+    /* Har li pe counter +1 */
+}
+
+
+/* 
+  Automatic number — ::before se number dikhao.
+  counter(name, style) — name = promise-counter, style = leading-zero (01, 02...)
+*/
+
+.promise-list li::before {
+    content: counter(promise-counter, decimal-leading-zero);
+    /* 01, 02, 03... */
+    font-size: 1.5rem;
+    font-family: var(--font-display);
+    color: var(--clr-rose);
+    min-width: 2.5rem;
+    /* Space reserve karo taaki text misalign na ho */
+    line-height: 1.4;
+}
+
+.promise-list li span {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.7;
+}
+
+
+/* ====================================================
+  15. GALLERY SECTION — Advanced CSS Grid
+  
+  Mosaic layout — different sized cells.
+  grid-column: span 2 = 2 columns wide hoga
+  grid-row: span 2 = 2 rows tall hoga
+==================================================== */
+
+#gallery {
+    padding: 6rem 0;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* 3 equal columns */
+    grid-template-rows: repeat(2, 200px);
+    /* 2 rows of 200px each */
+    gap: 1rem;
+}
+
+
+/* 
+  Specific items ko special size dete hain:
+  1st item: 2 columns wide (span 2)
+  4th item: 2 rows tall (span 2)
+  Ye mosaic/magazine-style layout deta hai
+*/
+
+.gallery-item:nth-child(1) {
+    grid-column: span 2;
+}
+
+.gallery-item:nth-child(4) {
+    grid-row: span 2;
+}
+
+.gallery-item {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    /* Inner content rounded edges se bahar na jaaye */
+    position: relative;
+    /* Overlay ke liye */
+    cursor: pointer;
+}
+
+
+/* Inner colored block — emoji center mein */
+
+.gallery-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    transition: transform 0.5s ease;
+    /* Hover zoom smoothly hoga */
+}
+
+
+/* Har gallery item ka alag background gradient */
+
+.gallery-item:nth-child(1) .gallery-inner {
+    background: linear-gradient(135deg, #3d0a1e, #7b1450);
+}
+
+.gallery-item:nth-child(2) .gallery-inner {
+    background: linear-gradient(135deg, #1a0533, #5b1d8a);
+}
+
+.gallery-item:nth-child(3) .gallery-inner {
+    background: linear-gradient(135deg, #0d1f44, #1a4a8a);
+}
+
+.gallery-item:nth-child(4) .gallery-inner {
+    background: linear-gradient(135deg, #1a0d0d, #5a1a2a);
+}
+
+.gallery-item:nth-child(5) .gallery-inner {
+    background: linear-gradient(135deg, #1a2a0d, #3a6a1a);
+}
+
+
+/* Hover pe zoom in */
+
+.gallery-item:hover .gallery-inner {
+    transform: scale(1.08);
+}
+
+
+/* 
+  Overlay — item ke upar dark semi-transparent layer.
+  Default: opacity 0 (invisible).
+  Hover pe opacity 1 (visible) — caption dikhta hai.
+*/
+
+.gallery-overlay {
+    position: absolute;
+    inset: 0;
+    /* Poore item ko cover karo */
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: flex-end;
+    /* Text neeche */
+    padding: 1rem;
+    opacity: 0;
+    /* Default: hidden */
+    transition: opacity var(--transition);
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+    /* Hover pe dikho */
+}
+
+.gallery-overlay span {
+    font-size: 0.88rem;
+    color: var(--clr-white);
+    font-style: italic;
+}
+
+
+/* ====================================================
+  16. HEARTBEAT SECTION
+  
+  Pulsing heart animation.
+  heartPulse keyframes = realistic double-beat effect.
+==================================================== */
+
+#heartbeat {
+    padding: 5rem 0;
+    text-align: center;
+}
+
+.big-heart {
+    font-size: 5rem;
+    display: inline-block;
+    /* transform ke liye zaroori */
+    animation: heartPulse 1.2s ease-in-out infinite;
+    /* Loop karta rahe */
+    /* drop-shadow = glow effect without box-shadow */
+    filter: drop-shadow(0 0 30px rgba(255, 64, 129, 0.7));
+}
+
+
+/* 
+  Heartbeat animation:
+  14% aur 42% pe zyada bada hota hai — double beat.
+  Real heart ki tarah 2 beats per cycle.
+*/
+
+@keyframes heartPulse {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    /* Normal size */
+    14% {
+        transform: scale(1.25);
+    }
+    /* First beat — bada */
+    28% {
+        transform: scale(1);
+    }
+    /* Normal */
+    42% {
+        transform: scale(1.15);
+    }
+    /* Second beat — thoda bada */
+    70% {
+        transform: scale(1);
+    }
+    /* Normal */
+}
+
+.heartbeat-text {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    margin-top: 1.5rem;
+    color: var(--clr-muted);
+}
+
+.heartbeat-text strong {
+    color: var(--clr-pink);
+}
+
+
+/* ====================================================
+  17. FOOTER
+==================================================== */
+
+footer {
+    padding: 3rem 1.5rem;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    /* Subtle separator */
+}
+
+footer p {
+    color: var(--clr-muted);
+    font-size: 0.88rem;
+}
+
+
+/* Footer heart — same pulse animation as big heart */
+
+footer .footer-heart {
+    color: var(--clr-rose);
+    display: inline-block;
+    animation: heartPulse 1.2s ease-in-out infinite;
+}
+
+
+/* ====================================================
+  18. KEYFRAME ANIMATIONS
+  
+  @keyframes — animation ka "script" define karta hai.
+  0% = start state, 100% = end state.
+  CSS ke properties define karo kaise change honge.
+==================================================== */
+
+
+/* Element neeche se upar aata hai (reveal effect) */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+        /* 30px neeche se shuru */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        /* Original position */
+    }
+}
+
+
+/* Element upar se neeche aata hai (nav tag ke liye) */
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+        /* 20px upar se shuru */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ====================================================
+  19. MEDIA QUERIES — Responsive Design
+  
+  @media (max-width: Xpx) — agar screen X se chhoti ho
+  to ye styles apply honge.
+  
+  Mobile-first approach: desktop design pehle, phir
+  chhoti screens ke liye override karo.
+==================================================== */
+
+
+/* TABLET & MOBILE — 768px se chhota */
+
+@media (max-width: 768px) {
+    /* Nav links mobile pe hide karo (hamburger menu nahi banaya) */
+    .nav-links {
+        display: none;
+    }
+    /* Timeline center line ko left side pe le jao */
+    .timeline::before {
+        left: 1.2rem;
+    }
+    /* Sab timeline items left side pe lao */
+    .tl-item,
+    .tl-item:nth-child(even) {
+        justify-content: flex-start;
+        padding-left: 3.5rem;
+        /* Left line se door */
+        padding-right: 0;
+    }
+    /* Heart icon bhi left pe */
+    .tl-item::after {
+        left: 0.7rem;
+    }
+    /* Gallery 3 columns se 2 columns */
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+        /* Auto height */
+    }
+    .gallery-item:nth-child(1) {
+        grid-column: span 2;
+    }
+    /* Still full width */
+    .gallery-item:nth-child(4) {
+        grid-row: span 1;
+    }
+    /* Normal height wapas */
+    /* Letter padding kam karo */
+    .letter-wrap {
+        padding: 2rem 1.5rem;
+    }
+}
+
+
+/* SMALL MOBILE — 480px se chhota */
+
+@media (max-width: 480px) {
+    /* Gallery single column */
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+    .gallery-item:nth-child(1) {
+        grid-column: span 1;
+        /* Full width pe reset */
+    }
+}
